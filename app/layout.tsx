@@ -29,10 +29,12 @@ export default function RootLayout({ children }: {children: React.ReactNode}) {
     >
       <body className="min-h-full flex flex-col">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <nav className="flex gap-4 p-4">
-            <Link href="/">Trang chủ</Link>
-            <Link href="/about">Giới thiệu</Link>
-            <Link href="/projects">Dự án</Link>
+          <nav className="flex justify-center items-center gap-4 p-4">
+            <Link href="/">HOME</Link>
+            <Link href="/about">About</Link>
+            <Link href="/projects">Projects</Link>
+            <Link href="/artwork">Artwork</Link>
+            <Link href="/github">GitHub</Link>
             <ThemeToggle />
           </nav>
           {children}

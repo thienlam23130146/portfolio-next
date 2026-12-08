@@ -1,16 +1,13 @@
+import Link from 'next/link';
+import { FolderKanban, GitBranch, ArrowRight } from 'lucide-react';
 import { projects } from '@/lib/projects';
-import { TagFilter } from '@/components/TagFilter';
+import { ProjectList } from '@/components/ProjectList';
 
 export default function ProjectsPage() {
-  const allTags = Array.from(new Set(projects.flatMap((p) => p.tags)));
-
   return (
-    <div className="flex flex-1 flex-col items-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex w-full max-w-3xl flex-1 flex-col bg-white px-6 py-12 dark:bg-black sm:px-16">
-        <h1 className="mb-6 text-3xl font-semibold tracking-tight text-black dark:text-zinc-50">
-          Dự án
-        </h1>
-        <TagFilter tags={allTags} />
+    <div className="min-h-[calc(100vh-4rem)] overflow-x-hidden bg-zinc-50 text-zinc-900 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-100">
+      <main className="mx-auto w-full max-w-5xl px-6 py-16 space-y-12">
+        <ProjectList projects={projects} />
       </main>
     </div>
   );
