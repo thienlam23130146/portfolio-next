@@ -2,9 +2,8 @@ name: Generate GitHub Metrics SVG
 
 on:
   schedule:
-    # Tự động chạy lúc 00:00 UTC (07:00 sáng giờ VN) mỗi ngày
     - cron: '0 0 * * *'
-  workflow_dispatch: # Cho phép bấm chạy thủ công trên GitHub
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -55,7 +54,6 @@ jobs:
           config_timezone: Asia/Ho_Chi_Minh
           plugin_languages: yes
           plugin_languages_limit: 6
-          plugin_languages_sections: most-used, recently-used
 
       # 4. Languages Activity - Dark Mode
       - name: Languages Activity (Dark)
@@ -70,4 +68,3 @@ jobs:
           config_display: dark
           plugin_languages: yes
           plugin_languages_limit: 6
-          plugin_languages_sections: most-used, recently-used
