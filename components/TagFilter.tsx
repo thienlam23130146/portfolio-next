@@ -1,4 +1,3 @@
-// components/TagFilter.tsx
 'use client';
 
 interface TagFilterProps {
@@ -33,18 +32,7 @@ export function TagFilter({
             : 'bg-zinc-200/70 font-medium text-zinc-700 hover:bg-zinc-300/80 hover:text-zinc-950 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-700 dark:hover:text-white'
         }`}
       >
-        <span>Tất cả</span>
-        {typeof totalCount === 'number' && (
-          <span
-            className={`rounded px-1.5 py-0.2 text-[10px] ${
-              activeTag === ''
-                ? 'bg-white/20 text-white dark:bg-zinc-950/15 dark:text-zinc-950'
-                : 'bg-zinc-300/70 text-zinc-600 dark:bg-zinc-700 dark:text-zinc-400'
-            }`}
-          >
-            {totalCount}
-          </span>
-        )}
+        <span>All Projects</span>
       </button>
 
       {tags.map((tag) => {
@@ -64,17 +52,6 @@ export function TagFilter({
             }`}
           >
             <span>{tag}</span>
-            {typeof count === 'number' && (
-              <span
-                className={`rounded px-1.5 py-0.2 text-[10px] ${
-                  isActive
-                    ? 'bg-white/20 text-white dark:bg-zinc-950/15 dark:text-zinc-950'
-                    : 'bg-zinc-300/70 text-zinc-600 dark:bg-zinc-700 dark:text-zinc-400'
-                }`}
-              >
-                {count}
-              </span>
-            )}
           </button>
         );
       })}

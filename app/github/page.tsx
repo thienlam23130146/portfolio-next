@@ -6,6 +6,7 @@ import { useTheme } from 'next-themes';
 import { ArrowUpRight, GitBranch } from 'lucide-react';
 import { animate, scrambleText, stagger, utils } from 'animejs';
 import GitHubRepos from '@/components/GitHubRepos';
+import { GithubMetricsSection } from '@/components/GithubMetricsSection';
 
 export default function GitHubPage() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -104,7 +105,8 @@ export default function GitHubPage() {
           </a>
         </section>
 
-        {/* Danh sách 6 Repositories gần nhất */}
+        {/* <GithubMetricsSection /> */}
+
         <section className="github-stagger">
           <GitHubRepos username="thienlam23130146" limit={6} />
         </section>

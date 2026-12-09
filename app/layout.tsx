@@ -29,7 +29,7 @@ export default function RootLayout({ children }: {children: React.ReactNode}) {
     >
       <body className="min-h-full flex flex-col">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <nav className="flex justify-center items-center gap-4 p-4">
+          <nav className="sticky top-0 z-50 flex h-16 w-full items-center justify-center gap-5 border-b border-zinc-200/70 bg-zinc-50/75 px-4 text-sm font-medium backdrop-blur-md transition-colors duration-300 dark:border-zinc-800/70 dark:bg-zinc-950/75">
             <Link href="/">HOME</Link>
             <Link href="/about">About</Link>
             <Link href="/projects">Projects</Link>

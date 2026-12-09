@@ -48,10 +48,6 @@ export default async function ProjectPage({
 
         {/* Header dự án */}
         <header className="space-y-4 border-b border-zinc-200 pb-6 dark:border-zinc-800">
-          <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
-            <FolderKanban className="h-3.5 w-3.5 text-blue-600 dark:text-cyan-400" />
-            <span>Chi tiết dự án</span>
-          </div>
 
           <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
             {project.title}
