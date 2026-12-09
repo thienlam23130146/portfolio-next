@@ -59,7 +59,7 @@ export const PERSONAS: Record<PersonaMode, PersonaContent> = {
     skillsLabel: "Công cụ & Phong cách nghệ thuật",
     skills: [
       "Inking & Lineart",
-      "ibisPaint X",
+      "ClipStudioPaint",
       "Photoshop",
       "Illustrator",
       "Character Design",

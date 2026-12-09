@@ -1,7 +1,6 @@
-// components/ProjectCard.tsx
 'use client';
 
-import type { KeyboardEvent } from 'react';
+import { useState, type KeyboardEvent } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, FolderKanban } from 'lucide-react';
 import type { Project } from '@/lib/projects';
@@ -11,7 +10,14 @@ type Props = {
   onOpen?: (project: Project) => void;
 };
 
+// Đường dẫn ảnh mặc định trong thư mục public/
+const DEFAULT_PROJECT_IMAGE = '/projects/default.png';
+
 export function ProjectCard({ project, onOpen }: Props) {
+  const [imgSrc, setImgSrc] = useState(
+    project.image?.trim() ? project.image : DEFAULT_PROJECT_IMAGE
+  );
+
   const handleKeyDown = (e: KeyboardEvent<HTMLElement>) => {
     if (!onOpen) return;
     if (e.key === 'Enter' || e.key === ' ') {
@@ -39,27 +45,30 @@ export function ProjectCard({ project, onOpen }: Props) {
           : ''
       }`}
     >
-      {/* Quầng sáng mờ khi hover đồng bộ với khung Avatar trang chủ */}
+      {/* Quầng sáng mờ khi hover */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-px -z-10 rounded-xl bg-linear-to-tr from-blue-500/15 to-indigo-500/15 opacity-0 blur-sm transition-opacity duration-300 group-hover:opacity-100 dark:from-cyan-500/15 dark:to-blue-600/15"
+        className="pointer-events-none absolute -inset-px -z-10 rounded-xl bg-gradient-to-tr from-blue-500/15 to-indigo-500/15 opacity-0 blur-sm transition-opacity duration-300 group-hover:opacity-100 dark:from-cyan-500/15 dark:to-blue-600/15"
       />
 
       <div>
-        {/* Ảnh thumbnail (tự hiển thị khi dự án có trường image) */}
-        {project.image && (
-          <div
-            style={{ marginBottom: '1rem' }}
-            className="aspect-video w-full overflow-hidden rounded-lg border border-zinc-200/80 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-800/60"
-          >
-            <img
-              src={project.image}
-              alt={project.imageAlt || project.title}
-              loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-          </div>
-        )}
+        {/* Ảnh thumbnail: luôn hiển thị, tự dùng ảnh mặc định nếu thiếu hoặc lỗi */}
+        <div
+          style={{ marginBottom: '1rem', aspectRatio: '16 / 9' }}
+          className="w-full overflow-hidden rounded-lg border border-zinc-200/80 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-800/60"
+        >
+          <img
+            src={imgSrc}
+            alt={project.imageAlt || project.title}
+            loading="lazy"
+            onError={() => {
+              if (imgSrc !== DEFAULT_PROJECT_IMAGE) {
+                setImgSrc(DEFAULT_PROJECT_IMAGE);
+              }
+            }}
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </div>
 
         {/* Hàng trên cùng: Danh mục chính + Nút mở chi tiết */}
         <div
@@ -96,6 +105,7 @@ export function ProjectCard({ project, onOpen }: Props) {
         </p>
       </div>
 
+      {/* Footer: Các thẻ công nghệ */}
       <div
         style={{ marginTop: '1.25rem', paddingTop: '0.875rem' }}
         className="flex flex-wrap gap-1.5 border-t border-zinc-200/70 dark:border-zinc-800/80"

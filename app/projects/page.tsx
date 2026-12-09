@@ -68,23 +68,6 @@ export default function ProjectsPage() {
       <main className="mx-auto w-full max-w-5xl px-6 py-16 sm:py-24">
         {/* Header Section giống bố cục Hero ở trang chủ */}
         <section className="space-y-5 border-b border-zinc-200 dark:border-zinc-800/80 pb-12">
-          {/* Badge trạng thái đổi icon theo Light / Dark mode */}
-          {/* <div className="projects-stagger inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-700 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
-            {currentMode === 'light' ? (
-              <Atom
-                className="h-3.5 w-3.5 text-blue-600 animate-spin"
-                style={{ animationDuration: '8s' }}
-              />
-            ) : (
-              <Brush className="h-3.5 w-3.5 text-cyan-400" />
-            )}
-            <span>
-              {currentMode === 'light'
-                ? 'Vật lý & Kỹ thuật hệ thống'
-                : 'Sáng tạo Web, AI & Game'}
-            </span>
-          </div> */}
-
           {/* Tiêu đề ScrambleText */}
           <div className="projects-stagger space-y-3">
             <h1

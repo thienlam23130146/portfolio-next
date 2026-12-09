@@ -13,6 +13,7 @@ export const projects: Project[] = [
     title: 'Portfolio cá nhân v2',
     description: 'HTML, CSS, JS, React, Next.js',
     tags: ['web'],
+    image: '/projects/14.png',
   },
   {
     slug: 'iot-smart-warehouse',
@@ -20,6 +21,7 @@ export const projects: Project[] = [
     description:
       'Hệ thống tự động nâng hạ hàng theo mực nước, phân loại màu sắc và thông gió theo cảm biến nhiệt độ, khí gas.',
     tags: ['IoT', 'Arduino', 'C/C++'],
+    image: '/projects/14.png',
   },
   {
     slug: 'rice-leaf-disease-ml',
@@ -27,6 +29,7 @@ export const projects: Project[] = [
     description:
       'Hệ thống học máy nhận diện và phân loại bệnh trên lá lúa, triển khai đối chứng 4 mô hình cơ sở: SVM, Random Forest, KNN và K-Means.',
     tags: ['Machine Learning', 'Python'],
+    image: '/projects/14.png',
   },
   {
     slug: 'yana-virtual-companion',
@@ -34,6 +37,7 @@ export const projects: Project[] = [
     description:
       'Hệ thống hỗ trợ sức khỏe tinh thần tích hợp công nghệ thực tế tăng cường nền web (WebAR) để mô phỏng nhân vật trong không gian thực, vận hành bởi lõi AI tương tác và phân tích cảm xúc theo thời gian thực.',
     tags: ['web', 'AI', 'AR'],
+    image: '/projects/14.png',
   },
   {
     slug: 'asteroid-game-oop',
@@ -41,6 +45,7 @@ export const projects: Project[] = [
     description:
       'Phát triển và tinh chỉnh lại môi trường vật lý của game, bổ sung các trạng thái game.',
     tags: ['OOP', 'C/C++'],
+    image: '/projects/14.png',
   },
   {
     slug: 'finance-planner',
@@ -48,6 +53,7 @@ export const projects: Project[] = [
     description:
       'Ứng dụng web full-stack quản lý chi tiêu cá nhân và chia tiền nhóm, cảnh báo ngân sách theo danh mục, biểu đồ xu hướng chi tiêu và hiệu ứng đăng nhập 3D Three.js.',
     tags: ['Web', 'Next.js', 'Prisma'],
+    image: '/projects/14.png',
   },
 ];
 

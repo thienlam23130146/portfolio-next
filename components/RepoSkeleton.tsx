@@ -1,4 +1,3 @@
-// components/RepoSkeleton.tsx
 interface RepoSkeletonProps {
   count?: number;
 }

@@ -1,4 +1,3 @@
-// app/artwork/page.tsx
 import fs from 'fs';
 import path from 'path';
 import type { Metadata } from 'next';

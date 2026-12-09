@@ -1,4 +1,3 @@
-// lib/artworks.ts
 export interface Artwork {
   id: string;
   title: string;
