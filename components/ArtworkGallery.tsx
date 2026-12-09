@@ -1,24 +1,32 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import Image from 'next/image';
-import { Maximize2, X } from 'lucide-react';
+import { Maximize2 } from 'lucide-react';
+import { ArtworkDialog, type ArtworkItem } from '@/components/ArtworkDialog';
 
-export interface ArtworkItem {
-  src: string;
-  title: string;
-}
+export type { ArtworkItem };
 
 export function ArtworkGallery({ items }: { items: ArtworkItem[] }) {
-  const [selected, setSelected] = useState<ArtworkItem | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelected(null);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+  const handleClose = useCallback(() => {
+    setSelectedIndex(null);
   }, []);
+
+  const handlePrev = useCallback(() => {
+    setSelectedIndex((prev) => {
+      if (prev === null) return null;
+      return prev === 0 ? items.length - 1 : prev - 1;
+    });
+  }, [items.length]);
+
+  const handleNext = useCallback(() => {
+    setSelectedIndex((prev) => {
+      if (prev === null) return null;
+      return prev === items.length - 1 ? 0 : prev + 1;
+    });
+  }, [items.length]);
 
   if (items.length === 0) {
     return (
@@ -30,7 +38,6 @@ export function ArtworkGallery({ items }: { items: ArtworkItem[] }) {
 
   return (
     <>
-      {/* Lưới 2 cột, cứ bức thứ 3, 6, 9... tự trải rộng ở giữa giống mẫu */}
       <div
         style={{
           display: 'grid',
@@ -44,11 +51,19 @@ export function ArtworkGallery({ items }: { items: ArtworkItem[] }) {
           return (
             <figure
               key={art.src}
-              onClick={() => setSelected(art)}
-              style={isWide ? { gridColumn: '1 / -1', maxWidth: '80%', margin: '0 auto', width: '100%' } : undefined}
+              onClick={() => setSelectedIndex(index)}
+              style={
+                isWide
+                  ? {
+                      gridColumn: '1 / -1',
+                      maxWidth: '80%',
+                      margin: '0 auto',
+                      width: '100%',
+                    }
+                  : undefined
+              }
               className="group cursor-pointer"
             >
-              {/* Cố định aspectRatio bằng inline style để <Image fill /> luôn có chiều cao */}
               <div
                 style={{ aspectRatio: '16 / 10' }}
                 className="relative w-full overflow-hidden rounded-sm border border-zinc-200/70 bg-zinc-100 shadow-xs transition-all duration-300 group-hover:shadow-md dark:border-zinc-800/80 dark:bg-zinc-900"
@@ -66,7 +81,7 @@ export function ArtworkGallery({ items }: { items: ArtworkItem[] }) {
                 />
 
                 <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-300 group-hover:bg-black/15">
-                  <span className="rounded-full bg-black/50 p-2 text-white opacity-0 backdrop-blur-xs transition-opacity duration-300 group-hover:opacity-100">
+                  <span className="rounded-full bg-black/55 p-2.5 text-white opacity-0 backdrop-blur-xs transition-opacity duration-300 group-hover:opacity-100">
                     <Maximize2 className="h-4 w-4" />
                   </span>
                 </div>
@@ -79,6 +94,14 @@ export function ArtworkGallery({ items }: { items: ArtworkItem[] }) {
           );
         })}
       </div>
+
+      <ArtworkDialog
+        items={items}
+        selectedIndex={selectedIndex}
+        onClose={handleClose}
+        onPrev={handlePrev}
+        onNext={handleNext}
+      />
     </>
   );
 }

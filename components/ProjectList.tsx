@@ -12,7 +12,7 @@ interface ProjectListProps {
   onSelectProject?: (project: Project) => void;
 }
 
-const DEFAULT_PROJECT_IMAGE = '/projects/14.png';
+const DEFAULT_PROJECT_IMAGE = '/projects/fanart_blue_11.jpg';
 const FALLBACK_BG_IMAGE = '/BG.jpg';
 
 export function ProjectList({ projects, onSelectProject }: ProjectListProps) {
@@ -221,11 +221,13 @@ export function ProjectList({ projects, onSelectProject }: ProjectListProps) {
                   src={imgSrc}
                   alt={activeProject.imageAlt || activeProject.title}
                   onError={() => {
-                    if (imgSrc !== DEFAULT_PROJECT_IMAGE) {
-                      setImgSrc(DEFAULT_PROJECT_IMAGE);
-                    } else if (imgSrc !== FALLBACK_BG_IMAGE) {
-                      setImgSrc(FALLBACK_BG_IMAGE);
-                    }
+                    setImgSrc((currentSrc) =>
+                      currentSrc === DEFAULT_PROJECT_IMAGE
+                        ? FALLBACK_BG_IMAGE
+                        : currentSrc === FALLBACK_BG_IMAGE
+                          ? currentSrc
+                          : DEFAULT_PROJECT_IMAGE
+                    );
                   }}
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
