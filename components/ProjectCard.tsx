@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type KeyboardEvent } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, FolderKanban } from 'lucide-react';
 import type { Project } from '@/lib/projects';
@@ -48,7 +49,7 @@ export function ProjectCard({ project, onOpen }: Props) {
       {/* Quầng sáng mờ khi hover */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-px -z-10 rounded-xl bg-gradient-to-tr from-blue-500/15 to-indigo-500/15 opacity-0 blur-sm transition-opacity duration-300 group-hover:opacity-100 dark:from-cyan-500/15 dark:to-blue-600/15"
+        className="pointer-events-none absolute -inset-px -z-10 rounded-xl bg-linear-to-tr from-blue-500/15 to-indigo-500/15 opacity-0 blur-sm transition-opacity duration-300 group-hover:opacity-100 dark:from-cyan-500/15 dark:to-blue-600/15"
       />
 
       <div>
@@ -57,16 +58,17 @@ export function ProjectCard({ project, onOpen }: Props) {
           style={{ marginBottom: '1rem', aspectRatio: '16 / 9' }}
           className="w-full overflow-hidden rounded-lg border border-zinc-200/80 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-800/60"
         >
-          <img
+          <Image
             src={imgSrc}
             alt={project.imageAlt || project.title}
-            loading="lazy"
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             onError={() => {
               if (imgSrc !== DEFAULT_PROJECT_IMAGE) {
                 setImgSrc(DEFAULT_PROJECT_IMAGE);
               }
             }}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </div>
 

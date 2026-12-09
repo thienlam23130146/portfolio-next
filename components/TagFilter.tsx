@@ -4,7 +4,6 @@ interface TagFilterProps {
   tags: string[];
   activeTag: string;
   onSelectTag: (tag: string) => void;
-  totalCount?: number;
   tagCounts?: Record<string, number>;
 }
 
@@ -12,8 +11,6 @@ export function TagFilter({
   tags,
   activeTag,
   onSelectTag,
-  totalCount,
-  tagCounts,
 }: TagFilterProps) {
   return (
     <div
@@ -37,7 +34,6 @@ export function TagFilter({
 
       {tags.map((tag) => {
         const isActive = activeTag.toLowerCase() === tag.toLowerCase();
-        const count = tagCounts?.[tag.toLowerCase()];
 
         return (
           <button

@@ -96,7 +96,7 @@ export default function GitHubRepos({
               {/* Quầng sáng mờ khi hover đồng bộ trang chủ */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-px -z-10 rounded-xl bg-gradient-to-tr from-blue-500/15 to-indigo-500/15 opacity-0 blur-sm transition-opacity duration-300 group-hover:opacity-100 dark:from-cyan-500/15 dark:to-blue-600/15"
+                className="pointer-events-none absolute -inset-px -z-10 rounded-xl bg-linear-to-tr from-blue-500/15 to-indigo-500/15 opacity-0 blur-sm transition-opacity duration-300 group-hover:opacity-100 dark:from-cyan-500/15 dark:to-blue-600/15"
               />
 
               <div>

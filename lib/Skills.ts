@@ -41,6 +41,7 @@ const SKILL_CONFIGS: SkillConfig[] = [
   { name: 'Vercel', iconExport: 'siVercel', invertOnDark: true},
   { name: 'Neon', iconExport: 'siNeon'},
   { name: 'MediBang Paint', iconExport: 'siMedibangpaint'},
+  { name: 'Proteus', iconExport: 'siProteus'},
 ];
 
 const iconRegistry = simpleIcons as unknown as Record<

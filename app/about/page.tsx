@@ -1,30 +1,20 @@
-'use client';
-
-import type { ComponentType } from 'react';
-import {
-  GraduationCapIcon,
-  CpuIcon,
-  MailIcon,
-  MapPinIcon,
-  GithubIcon,
-  InstagramIcon,
-  FacebookIcon,
-  DiscordIcon,
-} from 'pulsoicon-react';
+import type { Metadata } from 'next';
 import { TIMELINE_MILESTONES } from '@/lib/TimeLines';
-import { SOCIAL_LINKS, type SocialIconKey } from '@/lib/SocialLinks';
+import { SOCIAL_LINKS } from '@/lib/SocialLinks';
 import { ContactForm } from '@/components/ContactForm';
 import { SKILLS } from '@/lib/Skills';
+import {
+  SocialIcon,
+  AboutGraduationIcon,
+  AboutMapPinIcon,
+  AboutCpuIcon,
+  AboutMailIcon,
+} from '@/components/PulsoIcons';
 
-const SOCIAL_ICON_MAP: Record<
-  SocialIconKey,
-  ComponentType<{ size?: number; className?: string }>
-> = {
-  email: MailIcon,
-  github: GithubIcon,
-  instagram: InstagramIcon,
-  facebook: FacebookIcon,
-  discord: DiscordIcon,
+export const metadata: Metadata = {
+  title: 'Giới thiệu & Liên hệ | Portfolio',
+  description:
+    'Thông tin cá nhân, định hướng nghiên cứu và biểu mẫu liên hệ của Nguyễn Thị Thiên Lam',
 };
 
 export default function AboutPage() {
@@ -50,7 +40,7 @@ export default function AboutPage() {
             {/* Danh sách thông tin & mạng xã hội từ lib/SocialLinks.ts */}
             <div className="flex flex-col items-center gap-2.5 pt-2 text-xs text-zinc-600 sm:items-start dark:text-zinc-400">
               <span className="inline-flex items-center gap-2">
-                <MapPinIcon
+                <AboutMapPinIcon
                   size={15}
                   className="shrink-0 text-blue-600 dark:text-cyan-400"
                 />
@@ -58,16 +48,18 @@ export default function AboutPage() {
               </span>
 
               {SOCIAL_LINKS.map((item) => {
-                const Icon = SOCIAL_ICON_MAP[item.iconKey];
+                const isExternal = item.href.startsWith('http');
+
                 return (
                   <a
                     key={item.label}
                     href={item.href}
-                    target="_blank"
-                    rel="noreferrer"
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noreferrer' : undefined}
                     className="group inline-flex w-fit items-center gap-2 transition-colors hover:text-blue-600 dark:hover:text-cyan-400"
                   >
-                    <Icon
+                    <SocialIcon
+                      iconKey={item.iconKey}
                       size={15}
                       className="shrink-0 text-blue-600 dark:text-cyan-400"
                     />
@@ -82,12 +74,12 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* 2. Thanh mốc thời gian dựng đứng & Định hướng */}
-        <section className="grid grid-cols-1 gap-10 lg:grid-cols-12 border-b space-y-16">
+        {/* 2. Thanh mốc thời gian dựng đứng & Công cụ kỹ năng */}
+        <section className="grid grid-cols-1 gap-10 border-b border-zinc-200 pb-12 lg:grid-cols-12 dark:border-zinc-800/80">
           {/* Cột trái: Tự động sinh từ lib/TimeLines.ts */}
           <div className="lg:col-span-5">
             <div className="mb-6 flex items-center gap-2">
-              <GraduationCapIcon
+              <AboutGraduationIcon
                 size={20}
                 className="text-blue-600 dark:text-cyan-400"
               />
@@ -135,7 +127,7 @@ export default function AboutPage() {
           {/* Cột phải: Công cụ và kỹ năng */}
           <div className="lg:col-span-7">
             <div className="mb-6 flex items-center gap-2">
-              <CpuIcon
+              <AboutCpuIcon
                 size={20}
                 className="text-blue-600 dark:text-cyan-400"
               />
@@ -158,9 +150,15 @@ export default function AboutPage() {
                       role="img"
                       viewBox="0 0 24 24"
                       aria-label={skill.name}
-                      style={skill.invertOnDark ? undefined : { fill: `#${skill.hex}` }}
+                      style={
+                        skill.invertOnDark
+                          ? undefined
+                          : { fill: `#${skill.hex}` }
+                      }
                       className={`h-8 w-8 ${
-                        skill.invertOnDark ? 'fill-zinc-900 dark:fill-zinc-100' : ''
+                        skill.invertOnDark
+                          ? 'fill-zinc-900 dark:fill-zinc-100'
+                          : ''
                       }`}
                     >
                       <path d={skill.path} />
@@ -173,9 +171,9 @@ export default function AboutPage() {
         </section>
 
         {/* 3. Biểu mẫu liên hệ */}
-        <section id="contact" className="space-y-6 border-b">
-          <div className="flex items-center gap-2 ">
-            <MailIcon
+        <section id="contact" className="space-y-6 pb-12">
+          <div className="flex items-center gap-2">
+            <AboutMailIcon
               size={20}
               className="text-blue-600 dark:text-cyan-400"
             />

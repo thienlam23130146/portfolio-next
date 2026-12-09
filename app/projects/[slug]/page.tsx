@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, FolderKanban, Tag } from 'lucide-react';
+import { ArrowLeft, Tag } from 'lucide-react';
 import { getProject, projects } from '@/lib/projects';
 
 // Tạo sẵn các route tĩnh lúc build

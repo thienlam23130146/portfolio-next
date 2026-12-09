@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, FolderKanban, RotateCcw } from 'lucide-react';
 import { animate, stagger, utils } from 'animejs';
@@ -18,39 +19,23 @@ const FALLBACK_BG_IMAGE = '/BG.jpg';
 export function ProjectList({ projects, onSelectProject }: ProjectListProps) {
   const [activeTag, setActiveTag] = useState('');
   const [activeSlug, setActiveSlug] = useState<string>(projects[0]?.slug ?? '');
-  const [imgSrc, setImgSrc] = useState<string>(
-    projects[0]?.image?.trim() || DEFAULT_PROJECT_IMAGE
-  );
+  const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
 
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Gom các tag duy nhất và chuẩn hóa chữ hoa/thường ('web' -> 'Web')
-  const { uniqueTags, tagCounts } = useMemo(() => {
+  const uniqueTags = useMemo(() => {
     const labelMap = new Map<string, string>();
-    const counts: Record<string, number> = {};
-
     projects.forEach((project) => {
-      const seenInProject = new Set<string>();
       project.tags.forEach((tag) => {
         const key = tag.toLowerCase();
         if (!labelMap.has(key)) {
-          const label = key === 'web' ? 'Web' : tag;
-          labelMap.set(key, label);
-        }
-        if (!seenInProject.has(key)) {
-          seenInProject.add(key);
-          counts[key] = (counts[key] || 0) + 1;
+          labelMap.set(key, key === 'web' ? 'Web' : tag);
         }
       });
     });
-
-    return {
-      uniqueTags: Array.from(labelMap.values()),
-      tagCounts: counts,
-    };
+    return Array.from(labelMap.values());
   }, [projects]);
 
-  // Lọc danh sách dự án theo tag đang chọn
   const filteredProjects = useMemo(() => {
     if (!activeTag) return projects;
     return projects.filter((project) =>
@@ -58,7 +43,6 @@ export function ProjectList({ projects, onSelectProject }: ProjectListProps) {
     );
   }, [projects, activeTag]);
 
-  // Đồng bộ dự án đang active khi danh sách lọc thay đổi
   const activeProject = useMemo(() => {
     if (filteredProjects.length === 0) return null;
     return (
@@ -66,15 +50,15 @@ export function ProjectList({ projects, onSelectProject }: ProjectListProps) {
     );
   }, [filteredProjects, activeSlug]);
 
-  // Cập nhật ảnh bên phải mỗi khi đổi dự án active
-  useEffect(() => {
-    if (!activeProject) return;
-    setImgSrc(
-      activeProject.image?.trim() ? activeProject.image : DEFAULT_PROJECT_IMAGE
-    );
-  }, [activeProject]);
+  // Tính trực tiếp URL ảnh hợp lệ theo chuỗi fallback: ảnh dự án -> ảnh mặc định -> BG.jpg
+  const resolvedImgSrc = useMemo(() => {
+    if (!activeProject) return FALLBACK_BG_IMAGE;
+    const primary = activeProject.image?.trim() || DEFAULT_PROJECT_IMAGE;
+    if (!failedSrcs[primary]) return primary;
+    if (!failedSrcs[DEFAULT_PROJECT_IMAGE]) return DEFAULT_PROJECT_IMAGE;
+    return FALLBACK_BG_IMAGE;
+  }, [activeProject, failedSrcs]);
 
-  // Hiệu ứng stagger khi lọc tag
   useEffect(() => {
     if (!containerRef.current) return;
     const rows = containerRef.current.querySelectorAll('.project-row');
@@ -96,13 +80,10 @@ export function ProjectList({ projects, onSelectProject }: ProjectListProps) {
 
   return (
     <div className="flex flex-col">
-      {/* Bộ lọc Tag giữ nguyên như cũ */}
       <TagFilter
         tags={uniqueTags}
         activeTag={activeTag}
         onSelectTag={setActiveTag}
-        totalCount={projects.length}
-        tagCounts={tagCounts}
       />
 
       {filteredProjects.length > 0 && activeProject ? (
@@ -110,9 +91,8 @@ export function ProjectList({ projects, onSelectProject }: ProjectListProps) {
           ref={containerRef}
           className="overflow-hidden rounded-xl border border-zinc-200/80 bg-white shadow-xs dark:border-zinc-800/80 dark:bg-zinc-900/50"
         >
-          {/* Khung chia 2 cột: Trái danh sách 5 hàng có thanh cuộn | Phải ảnh theme dự án */}
           <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* CỘT TRÁI: Danh sách dự án (hiển thị đúng 5 hàng x 72px = 360px + thanh cuộn) */}
+            {/* CỘT TRÁI */}
             <div
               style={{ maxHeight: '360px' }}
               className="divide-y divide-zinc-200/70 overflow-y-auto border-b border-zinc-200/80 lg:col-span-6 lg:border-r lg:border-b-0 dark:divide-zinc-800/80 dark:border-zinc-800/80"
@@ -140,7 +120,6 @@ export function ProjectList({ projects, onSelectProject }: ProjectListProps) {
                         : 'hover:bg-zinc-100/70 dark:hover:bg-zinc-800/40'
                     }`}
                   >
-                    {/* Thanh nhấn màu chủ đạo bên mép trái khi active giống đường kẻ highlight của mẫu */}
                     <span
                       aria-hidden="true"
                       className={`absolute top-0 bottom-0 left-0 w-1 transition-opacity duration-200 ${
@@ -150,7 +129,6 @@ export function ProjectList({ projects, onSelectProject }: ProjectListProps) {
                       }`}
                     />
 
-                    {/* Badge Tag bo tròn bên trái (giống badge Notice trong mẫu) */}
                     <span
                       className={`inline-flex w-28 shrink-0 items-center justify-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
                         isActive
@@ -168,7 +146,6 @@ export function ProjectList({ projects, onSelectProject }: ProjectListProps) {
                       <span className="truncate">{primaryTag}</span>
                     </span>
 
-                    {/* Tiêu đề dự án ở giữa */}
                     <div className="min-w-0 flex-1">
                       <Link
                         href={`/projects/${project.slug}`}
@@ -182,7 +159,6 @@ export function ProjectList({ projects, onSelectProject }: ProjectListProps) {
                       </Link>
                     </div>
 
-                    {/* Nhãn phụ + Nút mũi tên sang chi tiết bên phải */}
                     <div className="flex shrink-0 items-center gap-2.5">
                       {secondaryTag && (
                         <span className="hidden font-mono text-xs text-zinc-400 sm:inline dark:text-zinc-500">
@@ -207,7 +183,7 @@ export function ProjectList({ projects, onSelectProject }: ProjectListProps) {
               })}
             </div>
 
-            {/* CỘT PHẢI: Ảnh theme của dự án đang chọn */}
+            {/* CỘT PHẢI: Ảnh theme dùng next/image */}
             <div
               style={{ minHeight: '360px' }}
               className="group relative flex flex-col justify-end overflow-hidden bg-zinc-100 lg:col-span-6 dark:bg-zinc-950"
@@ -216,30 +192,29 @@ export function ProjectList({ projects, onSelectProject }: ProjectListProps) {
                 href={`/projects/${activeProject.slug}`}
                 className="absolute inset-0 block"
               >
-                <img
-                  key={activeProject.slug}
-                  src={imgSrc}
+                <Image
+                  key={resolvedImgSrc}
+                  src={resolvedImgSrc}
                   alt={activeProject.imageAlt || activeProject.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   onError={() => {
-                    setImgSrc((currentSrc) =>
-                      currentSrc === DEFAULT_PROJECT_IMAGE
-                        ? FALLBACK_BG_IMAGE
-                        : currentSrc === FALLBACK_BG_IMAGE
-                          ? currentSrc
-                          : DEFAULT_PROJECT_IMAGE
-                    );
+                    if (resolvedImgSrc !== FALLBACK_BG_IMAGE) {
+                      setFailedSrcs((prev) => ({
+                        ...prev,
+                        [resolvedImgSrc]: true,
+                      }));
+                    }
                   }}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
 
-                {/* Lớp gradient mờ phía dưới để chữ tiêu đề và mô tả luôn rõ nét */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/35 to-transparent"
+                  className="absolute inset-0 bg-linear-to-t from-zinc-950/90 via-zinc-950/35 to-transparent"
                 />
               </Link>
 
-              {/* Thông tin tóm tắt dự án đè gọn ở góc dưới ảnh theme */}
               <div className="pointer-events-none relative z-10 p-5 text-white">
                 <div className="mb-2 flex flex-wrap gap-1.5">
                   {activeProject.tags.map((tag) => (
